@@ -1,7 +1,11 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { createZodDto } from 'nestjs-zod';
 import { CategoriesService } from './categories.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { CreateCategorySchema } from './dto/create-category.dto';
+import { UpdateCategorySchema } from './dto/update-category.dto';
+
+class CreateCategoryDto extends createZodDto(CreateCategorySchema) {}
+class UpdateCategoryDto extends createZodDto(UpdateCategorySchema) {}
 
 @Controller('categories')
 export class CategoriesController {

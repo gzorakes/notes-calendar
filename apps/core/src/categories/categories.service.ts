@@ -1,16 +1,16 @@
 import { Injectable } from '@nestjs/common';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import type { CreateCategory } from './dto/create-category.dto';
+import type { UpdateCategory } from './dto/update-category.dto';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class CategoriesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  create(createCategoryDto: CreateCategoryDto) {
+  create(category: CreateCategory) {
     return this.prisma.category.create({
       data: {
-        ...createCategoryDto,
+        ...category,
         userId: 'test-user-1', // TODO: replace with the logged-in user (auth)
       },
     });
@@ -27,7 +27,7 @@ export class CategoriesService {
     return `This action returns a #${id} category`;
   }
 
-  update(id: string, updateCategoryDto: UpdateCategoryDto) {
+  update(id: string, category: UpdateCategory) {
     return `This action updates a #${id} category`;
   }
 
